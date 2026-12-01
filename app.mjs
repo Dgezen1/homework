@@ -136,14 +136,15 @@ function showFeedback(question, value, correct) {
   feedback.hidden = false;
   feedback.classList.toggle('correct', correct);
   feedback.innerHTML = `
-    <h2 id="result-title" tabindex="-1"></h2>
+    <h2 id="result-title" tabindex="-1"><span class="feedback-icon" aria-hidden="true"></span><span class="feedback-label"></span></h2>
     <p id="submitted" hidden></p>
     <p class="correction"></p>
     <p class="chain"></p>
     <p id="rule"></p>
     <button type="button" class="primary next"></button>`;
   const title = feedback.querySelector('h2');
-  title.textContent = correct ? 'Bonne réponse !' : 'Voici la correction';
+  title.querySelector('.feedback-icon').textContent = correct ? '✓' : '×';
+  title.querySelector('.feedback-label').textContent = correct ? 'Bonne réponse !' : 'Réponse incorrecte';
   if (!correct) {
     const submitted = feedback.querySelector('#submitted');
     submitted.hidden = false;
