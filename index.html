@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff4ff">
+  <meta name="description" content="Des missions de cinq questions pour pratiquer les verbes et les accords en français au secondaire.">
+  <title>Virgule — Missions de français</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">v.</span> Virgule</a>
+    <button class="record" id="record" type="button" hidden></button>
+  </header>
+  <main id="app" class="shell"></main>
+  <template id="home">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Français · Secondaire 1</p>
+        <h1>Le français<br>en mission<span>.</span></h1>
+        <p class="intro">Cinq questions pour t’entraîner. Après chaque réponse, découvre comment trouver la bonne forme.</p>
+        <button class="primary" type="button" data-mode="mix">Lancer une mission mixte</button>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        <div class="paper paper-back"></div>
+        <div class="paper paper-mid"></div>
+        <div class="paper paper-front"><span>Aa</span><i></i><i></i><i></i></div>
+        <span class="spark spark-three">✦</span>
+        <div class="checkmark">✓</div>
+      </div>
+    </section>
+    <section class="missions" aria-labelledby="mission-title">
+      <h2 id="mission-title">Choisis ton entraînement</h2>
+      <div class="grid">
+        <form class="tile verb-tile" id="verb-form">
+          <span class="tile-icon purple" aria-hidden="true">V</span>
+          <h3>Conjugaison</h3>
+          <p>Conjugue des verbes seuls ou dans des phrases.</p>
+          <label for="tense">Temps à pratiquer</label>
+          <select id="tense" name="tense"></select>
+          <button class="secondary" type="submit">Pratiquer les verbes</button>
+        </form>
+        <article class="tile">
+          <span class="tile-icon green" aria-hidden="true">Aa</span>
+          <h3>Accords</h3>
+          <p>Accorde les adjectifs et les verbes avec les bons mots.</p>
+          <button class="secondary" type="button" data-mode="accord">Pratiquer les accords</button>
+        </article>
+        <article class="tile">
+          <span class="tile-icon orange" aria-hidden="true">é</span>
+          <h3>-er ou -é ?</h3>
+          <p>Choisis entre l’infinitif et le participe passé.</p>
+          <button class="secondary" type="button" data-mode="ending">Pratiquer les terminaisons</button>
+        </article>
+      </div>
+    </section>
+  </template>
+  <dialog id="progress-dialog">
+    <div class="dialog-head"><h2>Ta progression</h2><form method="dialog"><button class="secondary" type="submit">Fermer</button></form></div>
+    <div id="progress-details"></div>
+  </dialog>
+  <noscript>Active JavaScript pour jouer aux missions de Virgule.</noscript>
+</body>
+</html>
