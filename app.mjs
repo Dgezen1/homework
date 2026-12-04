@@ -136,6 +136,7 @@ function showFeedback(question, value, correct) {
   feedback.hidden = false;
   feedback.classList.toggle('correct', correct);
   feedback.innerHTML = `
+    ${correct ? '<span class="fireworks" aria-hidden="true"></span>' : ''}
     <h2 id="result-title" tabindex="-1"><span class="feedback-icon" aria-hidden="true"></span><span class="feedback-label"></span></h2>
     <p id="submitted" hidden></p>
     <p class="correction"></p>
