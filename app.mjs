@@ -142,6 +142,16 @@ function showFeedback(question, value, correct) {
     <p class="correction"></p>
     <p class="chain"></p>
     <p id="rule"></p>
+    <aside class="memory-tip" aria-labelledby="tip-title" hidden>
+      <h3 id="tip-title">Le truc à retenir</h3>
+      <p class="tip-method"></p>
+      <p class="tip-example"></p>
+      <p class="tip-conclusion"></p>
+      <details class="tip-comparison" hidden>
+        <summary>Comparer avec d’autres exemples</summary>
+        <ul class="tip-examples"></ul>
+      </details>
+    </aside>
     <button type="button" class="primary next"></button>`;
   const title = feedback.querySelector('h2');
   title.querySelector('.feedback-icon').textContent = correct ? '✓' : '×';
@@ -160,6 +170,29 @@ function showFeedback(question, value, correct) {
     chain.append(item);
   });
   feedback.querySelector('#rule').textContent = question.rule;
+  if (!correct && question.tip) {
+    const tip = feedback.querySelector('.memory-tip');
+    tip.hidden = false;
+    tip.querySelector('.tip-method').textContent = question.tip.method;
+    tip.querySelector('.tip-example').textContent = 'Dans ta phrase : « ' + question.sentence.replace(/[{}]/g, '') + ' » → « ' + question.tip.example + ' »';
+    tip.querySelector('.tip-conclusion').textContent = question.tip.conclusion;
+    if (question.tip.examples?.length) {
+      tip.querySelector('.tip-comparison').hidden = false;
+      const examples = tip.querySelector('.tip-examples');
+      for (const [original, replacement, works, explanation] of question.tip.examples) {
+        const item = document.createElement('li');
+        const comparison = document.createElement('p');
+        comparison.textContent = '« ' + original + ' » → « ' + replacement + ' »';
+        const result = document.createElement('p');
+        const label = document.createElement('strong');
+        label.className = works ? 'test-works' : 'test-fails';
+        label.textContent = works ? 'Ça fonctionne. ' : 'Ça ne fonctionne pas. ';
+        result.append(label, explanation);
+        item.append(comparison, result);
+        examples.append(item);
+      }
+    }
+  }
   const step = app.querySelector('.step.current');
   step.classList.replace('current', correct ? 'right' : 'wrong');
   const next = feedback.querySelector('button');

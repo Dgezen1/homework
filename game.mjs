@@ -13,6 +13,7 @@ function candidates({mode, tense}) {
   if (mode === 'verb') return questions.filter(question => question.tense && (tense === 'all' || question.tense === tense));
   if (mode === 'accord') return questions.filter(question => ['adjective', 'subject'].includes(question.skill));
   if (mode === 'ending') return questions.filter(question => question.skill === 'ending');
+  if (mode === 'homophone') return questions.filter(question => question.skill.startsWith('homophone-'));
   return questions;
 }
 
@@ -38,7 +39,7 @@ export function createMission(options, progress) {
       question => question.format === 'form',
       question => question.skill === 'adjective',
       question => question.skill === 'subject',
-      question => question.tense && question.format !== 'form',
+      question => question.skill.startsWith('homophone-'),
       question => question.skill === 'ending',
     ],
     verb: [
@@ -54,12 +55,17 @@ export function createMission(options, progress) {
       question => question.skill === 'subject',
     ],
     ending: [],
+    homophone: [],
   }[options.mode];
 
   const selected = [];
   const exclude = new Set();
   for (let index = 0; index < missionSize; index++) {
-    const matching = slots[index] ? pool.filter(slots[index]) : pool;
+    let matching = slots[index] ? pool.filter(slots[index]) : pool;
+    if (options.mode === 'homophone') {
+      const newFamilies = matching.filter(question => !selected.some(previous => previous.skill === question.skill));
+      if (newFamilies.length) matching = newFamilies;
+    }
     const question = pick(matching, progress, exclude, !slots[index] || (options.mode === 'mix' && index === 3))
       ?? pick(pool, progress, exclude, true);
     selected.push(question);
@@ -73,7 +79,9 @@ export function scheduleReview(mission, index, progress, options) {
   const firstLaterSlot = index + 2;
   const target = options.mode === 'mix'
     ? mission.findIndex((question, position) => position >= firstLaterSlot && question.skill.startsWith('verb-') && missed.skill.startsWith('verb-'))
-    : firstLaterSlot;
+    : options.mode === 'homophone'
+      ? mission.findIndex((question, position) => position >= firstLaterSlot && question.skill !== missed.skill)
+      : firstLaterSlot;
   if (target < 0 || target >= mission.length || mission[target].skill === missed.skill) return;
   const exclude = new Set(mission.map(question => question.id));
   const sameSkill = candidates(options).filter(question => question.skill === missed.skill);
@@ -100,5 +108,6 @@ export function missionLabel({mode, tense}) {
     verb: tense === 'all' ? 'Conjugaison' : tenses[tense],
     accord: 'Accords',
     ending: '-er ou -é',
+    homophone: 'Homophones',
   }[mode];
 }
