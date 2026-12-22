@@ -1,3 +1,4 @@
+import {createQuartet, renderQuartet, quartetLabels} from './quartet.mjs';
 import {skillLabels, tenses} from './content.mjs';
 import {createMission, emptyProgress, missionLabel, missionSize, normalizeAnswer, recordAnswer, scheduleReview} from './game.mjs';
 
@@ -57,6 +58,23 @@ function focusHeading() {
 }
 
 function startMission(nextOptions) {
+  if (nextOptions.mode === 'quartet') {
+    app.innerHTML = `
+      <section class="play">
+        <button type="button" class="text-button">Accueil</button>
+        <div class="card quartet"></div>
+      </section>`;
+    app.querySelector('button').addEventListener('click', () => renderHome(true));
+    const board = createQuartet(progress.recent);
+    renderQuartet(app.querySelector('.quartet'), board, choices => {
+      board.forEach((item, i) => recordAnswer(progress, item, choices[i] === item.word));
+      progress.completed++;
+      saveProgress();
+      focusHeading();
+    }, () => startMission(nextOptions));
+    focusHeading();
+    return;
+  }
   options = nextOptions;
   mission = createMission(options, progress);
   answers = [];
@@ -248,7 +266,7 @@ record.addEventListener('click', () => {
   intro.textContent = count + (count === 1 ? ' mission terminée.' : ' missions terminées.') + ' Ta progression reste dans ce navigateur.';
   const list = document.createElement('ul');
   list.className = 'summary';
-  for (const [skill, label] of Object.entries(skillLabels)) {
+  for (const [skill, label] of Object.entries({...skillLabels, ...quartetLabels})) {
     const history = progress.skills[skill];
     if (!history) continue;
     const item = document.createElement('li');
