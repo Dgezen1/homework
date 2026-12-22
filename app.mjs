@@ -1,4 +1,4 @@
-import {createQuartet, renderQuartet, quartetLabels} from './quartet.mjs';
+import {chooseFamily, familyLabels, createQuartet, renderQuartet, quartetLabels} from './quartet.mjs';
 import {skillLabels, tenses} from './content.mjs';
 import {createMission, emptyProgress, missionLabel, missionSize, normalizeAnswer, recordAnswer, scheduleReview} from './game.mjs';
 
@@ -40,6 +40,12 @@ function renderHome(focus = false) {
   const select = document.querySelector('#tense');
   select.add(new Option('Tous les temps', 'all'));
   for (const [value, label] of Object.entries(tenses)) select.add(new Option(label, value));
+  const group = app.querySelector('#family');
+  for (const label of familyLabels) group.add(new Option(label, label));
+  app.querySelector('#matching-form').addEventListener('submit', event => {
+    event.preventDefault();
+    startMission({mode: 'quartet', family: group.value || chooseFamily()});
+  });
   app.querySelectorAll('[data-mode]').forEach(button => {
     button.addEventListener('click', () => startMission({mode: button.dataset.mode}));
   });
@@ -65,13 +71,15 @@ function startMission(nextOptions) {
         <div class="card quartet"></div>
       </section>`;
     app.querySelector('button').addEventListener('click', () => renderHome(true));
-    const board = createQuartet(progress.recent);
-    renderQuartet(app.querySelector('.quartet'), board, choices => {
+    const board = createQuartet(progress.recent, nextOptions.family);
+    renderQuartet(app.querySelector('.quartet'), board, nextOptions.family, choices => {
       board.forEach((item, i) => recordAnswer(progress, item, choices[i] === item.word));
       progress.completed++;
       saveProgress();
       focusHeading();
-    }, () => startMission(nextOptions));
+    }, () => startMission(nextOptions), () => {
+      startMission({mode: 'quartet', family: chooseFamily(nextOptions.family)});
+    });
     focusHeading();
     return;
   }

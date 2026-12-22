@@ -196,6 +196,8 @@ dialog::backdrop { background: #19163799; }
   background: #fff9f2;
   border-color: #efc598;
 }
+.family-choice { width: min(100%, 340px); }
+.family-choice label { display: block; }
 .quartet-tile p, .quartet-tile .secondary { margin: 0; }
 .quartet { padding: clamp(14px, 3vw, 26px); }
 .quartet h1 { font-size: clamp(1.55rem, 4vw, 2rem); margin-bottom: 8px; }
@@ -204,7 +206,7 @@ dialog::backdrop { background: #19163799; }
 .quartet-row { padding: 10px 12px; border-radius: 12px; background: #f6f5ff; }
 .quartet-row p { margin: 0; font-size: 1.08rem; font-weight: 600; }
 .quartet-row strong { color: var(--accent-dark); border-bottom: 2px solid #9986ed; }
-.word-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 6px; }
+.word-options { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
 .word-options button {
   background: white;
   color: var(--accent-dark);
@@ -223,3 +225,6 @@ dialog::backdrop { background: #19163799; }
 .quartet-row > span { color: #146344; font-size: .9rem; font-weight: 800; }
 .quartet-row.wrong > span { color: #9b2033; }
 .quartet-tip { margin-top: 3px; line-height: 1.4; }
+@media (max-width: 540px) {
+  .six-words .word-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

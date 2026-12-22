@@ -61,13 +61,17 @@
           <p>a ou à, son ou sont, ces ou ses… En cas d’erreur, découvre un truc pour les distinguer.</p>
           <button class="secondary" type="button" data-mode="homophone">Pratiquer les homophones</button>
         </article>
-        <article class="tile quartet-tile">
+        <form class="tile quartet-tile" id="matching-form">
           <div>
-            <h3>Quatuor d’homophones</h3>
-            <p>Quatre phrases pour distinguer <b>c’est</b>, <b>s’est</b>, <b>ces</b> et <b>ses</b>.</p>
+            <h3>Homophones à associer</h3>
+            <p>C’est, s’est, ces, ses, sais, sait… Place chaque mot dans la bonne phrase.</p>
           </div>
-          <button class="secondary" type="button" data-mode="quartet">Jouer au quatuor</button>
-        </article>
+          <div class="family-choice">
+            <label for="family">Groupe à pratiquer</label>
+            <select id="family"><option value="">Au hasard</option></select>
+            <button class="secondary" type="submit">Jouer aux associations</button>
+          </div>
+        </form>
       </div>
     </section>
   </template>
